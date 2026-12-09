@@ -18,7 +18,7 @@ class Contact
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: "L'email est obligatoire.")]
-    #[Assert\Email(message: "L'email \"{{ value }}\" n'est pas valide.")]
+    #[Assert\Email(message: "L'email {{ value }} n'est pas valide.")]
     #[Assert\Length(max: 255, maxMessage: "L'email doit faire au maximum {{ limit }} caractères.")]
     private ?string $email = null;
 
