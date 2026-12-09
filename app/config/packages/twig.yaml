@@ -1,0 +1,8 @@
+twig:
+    file_name_pattern: '*.twig'
+    # Les formulaires utilisent le style Bootstrap 5 (erreurs en rouge sous les champs)
+    form_themes: ['bootstrap_5_layout.html.twig']
+
+when@test:
+    twig:
+        strict_variables: true

@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3">{{ title }}</h1>
+
+    {% if contact is defined %}
+        <p class="text-muted small">
+            Créé le {{ contact.dateOfCreation|date('d/m/Y H:i') }}
+            · Modifié le {{ contact.dateOfUpdate|date('d/m/Y H:i') }}
+        </p>
+    {% endif %}
+
+    <div class="card card-body">
+        {{ form_start(form) }}
+            {{ form_row(form.email) }}
+            {{ form_row(form.object) }}
+            {{ form_row(form.content) }}
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <a href="{{ path('contact_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}
